@@ -11,7 +11,9 @@ func minimalInput() Input {
 }
 
 // A bundled palette that can't load or validate would break every theme
-// mapped to it, so each one must complete a palette.
+// mapped to it, so each one must complete a palette. Mordye can't complete a
+// light theme yet (#27), so a light palette's colors go in as the input's own
+// terminal colors, which validates them the same way.
 func TestEveryBundledPaletteCompletesAPalette(t *testing.T) {
 	ids, err := BundledPaletteIDs()
 	if err != nil {
@@ -23,6 +25,9 @@ func TestEveryBundledPaletteCompletesAPalette(t *testing.T) {
 	for _, id := range ids {
 		in := minimalInput()
 		in.Palette = id
+		if p, _, _ := BundledPalette(id); p.Mode == "light" {
+			in.Palette, in.Terminal = "", p.Terminal
+		}
 		if _, err := Complete(in); err != nil {
 			t.Errorf("%s: %v", id, err)
 		}
@@ -94,6 +99,17 @@ func TestEditingAReturnedPaletteLeavesTheBundleUnchanged(t *testing.T) {
 	if again.Terminal.Normal["blue"] != "#bd93f9" || again.Terminal.Bright["blue"] != "#d6acff" {
 		t.Errorf("blue %s, bright blue %s; an edit to a returned palette reached the bundle",
 			again.Terminal.Normal["blue"], again.Terminal.Bright["blue"])
+	}
+}
+
+// A light palette's terminal under a dark interface is half one theme and
+// half another (#55).
+func TestAPaletteOfAnotherModeIsAnError(t *testing.T) {
+	in := minimalInput()
+	in.Palette = "tokyonight-day"
+	_, err := Complete(in)
+	if err == nil || !strings.Contains(err.Error(), `"tokyonight-day" is a light palette`) {
+		t.Errorf("err = %v, want a mode error naming the light palette", err)
 	}
 }
 

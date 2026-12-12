@@ -209,6 +209,9 @@ func Complete(in Input) (Output, error) {
 			ids, _ := BundledPaletteIDs()
 			return Output{}, fmt.Errorf("palette %q is not bundled; bundled: %v", in.Palette, ids)
 		}
+		if pal.Mode != "dark" {
+			return Output{}, fmt.Errorf("palette %q is a %s palette; Mordye completes dark themes only (#27)", in.Palette, pal.Mode)
+		}
 		if in.Terminal.empty() {
 			in.Terminal, termSrc = pal.Terminal, "palette."+pal.ID
 		}

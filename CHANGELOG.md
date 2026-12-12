@@ -12,6 +12,11 @@ moves them under a version heading when it cuts the release.
 
 ## Unreleased
 
+- **A light terminal palette no longer slips into a dark theme.** Naming a
+  light bundled palette, such as `tokyonight-day`, used to give a dark
+  interface over a light terminal. It's now an error until Mordye completes
+  light themes ([#27](https://github.com/robwilkerson/mordye/issues/27)).
+
 ## 0.3.0
 
 Released 2026-11-24.
