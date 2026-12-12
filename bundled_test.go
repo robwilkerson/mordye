@@ -108,8 +108,8 @@ func TestAPaletteOfAnotherModeIsAnError(t *testing.T) {
 	in := minimalInput()
 	in.Palette = "tokyonight-day"
 	_, err := Complete(in)
-	if err == nil || !strings.Contains(err.Error(), "tokyonight-day") {
-		t.Errorf("err = %v, want one naming the light palette", err)
+	if err == nil || !strings.Contains(err.Error(), `"tokyonight-day" is a light palette`) {
+		t.Errorf("err = %v, want a mode error naming the light palette", err)
 	}
 }
 
