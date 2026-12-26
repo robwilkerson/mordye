@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: renovate/renovate:45@sha256:f4c70585410bf5dde200c00985dd518991257dad21d55e455e071269a0fbe726
+      image: renovate/renovate:45@sha256:44438e260bfb273a4cadea167296ab6fb58c0ce9803c11bd908332c1791a3edd
     steps:
       - name: Run Renovate
         env:
